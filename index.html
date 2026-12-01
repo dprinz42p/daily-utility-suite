@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
+<title>Universal Daily Utility Suite  QR Code, Password, Word Counter, Unit &amp; Dev Tools</title>
+<meta name="description" content="Free all-in-one browser utilities: instant QR code generator, cryptographic password creator, word and character counter, JSON/Base64 developer tools, unit converter, and BMR calorie calculator.">
+<style>
+:root{--primary:#2563eb;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#cbd5e1}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px 16px;line-height:1.5}
+.wrap{max-width:960px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.topbar a{text-decoration:none;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;background:#0f172a;color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:9px 14px;border-radius:99px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#334155}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.panel{display:none;background:var(--card);padding:26px;border-radius:12px;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:14px;box-sizing:border-box;font-family:inherit;margin-bottom:12px}
+.btn{padding:10px 16px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff}
+.btn-dark{background:#0f172a;color:#fff}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}@media(max-width:600px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#f1f5f9;padding:12px;border-radius:8px;text-align:center}.kpi strong{display:block;font-size:20px;color:#0f172a}.kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700}
+</style></head><body><div class="wrap">
+<div class="topbar"><a href="/">&larr; All Calculators</a><strong>Universal Daily Utility &amp; Creator Suite</strong></div>
+<div class="tabs">
+<button class="tab active" onclick="openTab('qr',this)">1. QR Code Generator</button>
+<button class="tab" onclick="openTab('pw',this)">2. Password Generator</button>
+<button class="tab" onclick="openTab('wc',this)">3. Word &amp; SEO Counter</button>
+<button class="tab" onclick="openTab('dev',this)">4. JSON &amp; Base64 Dev</button>
+<button class="tab" onclick="openTab('unit',this)">5. Unit Converter</button>
+<button class="tab" onclick="openTab('bmi',this)">6. BMI &amp; Calorie Sizer</button>
+</div>
+
+<div id="qr" class="panel active">
+<h2 style="margin-top:0">Instant QR Code Generator (URL, Wi-Fi, WhatsApp, Payment Link)</h2>
+<div class="grid2"><div><label>Enter URL, Text, or Payment Link</label><input type="text" id="qr_in" value="https://github.io" oninput="makeQR()"><label>Size (px)</label><select id="qr_sz" onchange="makeQR()"><option value="200">200 x 200 (Standard)</option><option value="300" selected>300 x 300 (High-Res Print)</option><option value="450">450 x 450 (Poster / Flyer)</option></select></div>
+<div style="text-align:center;background:#f8fafc;padding:20px;border-radius:10px;border:1px solid var(--border)"><img id="qr_img" alt="QR Code" style="max-width:220px;border-radius:8px"><div style="margin-top:10px"><a id="qr_dl" download="qrcode.png" class="btn" style="text-decoration:none;display:inline-block">Download QR PNG</a></div></div></div></div>
+
+<div id="pw" class="panel">
+<h2 style="margin-top:0">Cryptographic Password &amp; API Key Generator</h2>
+<label>Generated Password</label><input type="text" id="pw_out" readonly style="font-family:monospace;font-size:18px;font-weight:700;background:#f8fafc">
+<div class="grid2"><div><label>Length: <span id="pw_len_lbl">18</span> characters</label><input type="range" id="pw_len" min="8" max="48" value="18" oninput="document.getElementById('pw_len_lbl').textContent=this.value;genPW()"></div>
+<div style="display:flex;gap:10px;align-items:center"><button class="btn" onclick="genPW()">Generate New</button><button class="btn btn-dark" onclick="navigator.clipboard.writeText(document.getElementById('pw_out').value)">Copy Password</button></div></div></div>
+
+<div id="wc" class="panel">
+<h2 style="margin-top:0">Word, Character &amp; Reading-Time Counter</h2>
+<textarea id="wc_in" rows="6" placeholder="Paste your article, essay, tweet, or product description here..." oninput="countWords()"></textarea>
+<div class="kpi-row"><div class="kpi"><strong id="w_cnt">0</strong><span>Words</span></div><div class="kpi"><strong id="c_cnt">0</strong><span>Characters</span></div><div class="kpi"><strong id="s_cnt">0</strong><span>Sentences</span></div><div class="kpi"><strong id="r_cnt">0 min</strong><span>Read Time</span></div></div></div>
+<div id="dev" class="panel">
+<h2 style="margin-top:0">JSON Formatter &amp; Base64 Encoder / Decoder</h2>
+<textarea id="dev_in" rows="5" placeholder='{"status":"ready","hub":7}'></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button class="btn" onclick="devAct('json')">Format JSON</button>
+<button class="btn btn-dark" onclick="devAct('b64e')">Encode Base64</button>
+<button class="btn btn-dark" onclick="devAct('b64d')">Decode Base64</button>
+</div>
+<textarea id="dev_out" rows="5" readonly placeholder="Output appears here..."></textarea></div>
+
+<div id="unit" class="panel">
+<h2 style="margin-top:0">Universal Engineering &amp; Everyday Unit Converter</h2>
+<div class="grid2"><div><label>Category</label><select id="u_cat" onchange="loadUnits()"><option value="len">Length (m, km, ft, in, mi)</option><option value="wt">Weight (kg, g, lb, oz, ton)</option><option value="area">Area (sqm, ha, acre, sqft)</option></select>
+<label>Value</label><input type="number" step="any" id="u_val" value="1" oninput="convUnit()"></div>
+<div><label>From Unit</label><select id="u_from" onchange="convUnit()"></select><label>To Unit</label><select id="u_to" onchange="convUnit()"></select></div></div>
+<div class="kpi" style="text-align:left;padding:16px"><span>Converted Result</span><strong id="u_res" style="font-size:24px;color:#2563eb">1</strong></div></div>
+
+<div id="bmi" class="panel">
+<h2 style="margin-top:0">BMI &amp; Daily Maintenance Calorie (TDEE) Estimator</h2>
+<div class="grid2"><div><label>Weight (kg)</label><input type="number" id="b_wt" value="72" oninput="calcBMI()"><label>Height (cm)</label><input type="number" id="b_ht" value="175" oninput="calcBMI()"></div>
+<div><label>Age (Years)</label><input type="number" id="b_age" value="28" oninput="calcBMI()"><label>Activity Level</label><select id="b_act" onchange="calcBMI()"><option value="1.2">Sedentary (Desk Job)</option><option value="1.375" selected>Light Exercise (1-3 days/wk)</option><option value="1.55">Moderate Exercise (3-5 days/wk)</option><option value="1.725">Heavy Training (6-7 days/wk)</option></select></div></div>
+<div class="kpi-row" style="grid-template-columns:1fr 1fr"><div class="kpi"><strong id="b_bmi">23.5</strong><span>Body Mass Index (BMI)</span></div><div class="kpi"><strong id="b_cal">2,380 kcal</strong><span>Daily Maintenance Calories</span></div></div></div>
+</div>
+
+<script>
+function openTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+function makeQR(){const txt=encodeURIComponent(document.getElementById('qr_in').value||'https://github.io'),sz=document.getElementById('qr_sz').value,u='https://qrserver.com;}
+function genPW(){const len=parseInt(document.getElementById('pw_len').value)||16,chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=',arr=new Uint32Array(len);crypto.getRandomValues(arr);let out='';for(let i=0;i<len;i++)out+=chars[arr[i]%chars.length];document.getElementById('pw_out').value=out;}
+function countWords(){const t=document.getElementById('wc_in').value,w=t.trim()?t.trim().split(/\s+/).length:0,s=t.trim()?t.split(/[.!?]+/).filter(x=>x.trim()).length:0;document.getElementById('w_cnt').textContent=w;document.getElementById('c_cnt').textContent=t.length;document.getElementById('s_cnt').textContent=s;document.getElementById('r_cnt').textContent=Math.max(1,Math.ceil(w/200))+' min';}
+function devAct(m){const v=document.getElementById('dev_in').value,o=document.getElementById('dev_out');try{if(m==='json')o.value=JSON.stringify(JSON.parse(v),null,2);if(m==='b64e')o.value=btoa(unescape(encodeURIComponent(v)));if(m==='b64d')o.value=decodeURIComponent(escape(atob(v)));}catch(e){o.value='Invalid input: '+e.message;}}
+const units={len:{m:1,km:1000,cm:0.01,ft:0.3048,in:0.0254,mi:1609.344},wt:{kg:1,g:0.001,lb:0.453592,oz:0.0283495,ton:1000},area:{sqm:1,ha:10000,acre:4046.856,sqft:0.092903}};
+function loadUnits(){const c=document.getElementById('u_cat').value,keys=Object.keys(units[c]);['u_from','u_to'].forEach((id,idx)=>{const el=document.getElementById(id);el.innerHTML='';keys.forEach((k,i)=>{const o=document.createElement('option');o.value=k;o.textContent=k;if(i===(idx?1:0))o.selected=true;el.appendChild(o);});});convUnit();}
+function convUnit(){const c=document.getElementById('u_cat').value,v=parseFloat(document.getElementById('u_val').value)||0,f=document.getElementById('u_from').value,t=document.getElementById('u_to').value,res=(v*units[c][f])/units[c][t];document.getElementById('u_res').textContent=res.toLocaleString(undefined,{maximumFractionDigits:6})+' '+t;}
+function calcBMI(){const w=parseFloat(document.getElementById('b_wt').value)||0,h=(parseFloat(document.getElementById('b_ht').value)||1)/100,age=parseFloat(document.getElementById('b_age').value)||25,act=parseFloat(document.getElementById('b_act').value)||1.2,bmi=w/(h*h),bmr=(10*w)+(6.25*(h*100))-(5*age)+5;document.getElementById('b_bmi').textContent=bmi.toFixed(1);document.getElementById('b_cal').textContent=Math.round(bmr*act).toLocaleString()+' kcal';}
+makeQR();genPW();loadUnits();calcBMI();
+</script></body></html>
