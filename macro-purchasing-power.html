@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Inflation, GDP &amp; Currency Purchasing Power Calculator | Nexus Calculators</title>
+<meta name="description" content="Free multi-currency inflation and purchasing power calculator. Compare nominal investment growth against real inflation-adjusted wealth in NGN, USD, GBP, EUR, and AUD.">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --primary:#0f766e; --border:#e2e8f0; }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:#0f172a; color:#fff; padding:1.5rem 1rem; text-align:center; }
+  header a { color:#5eead4; text-decoration:none; font-size:0.9rem; }
+  main { max-width:920px; margin:1.5rem auto; padding:0 1rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+  label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem; color:var(--muted); }
+  input, select { width:100%; padding:0.65rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
+  .presets { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem; }
+  .preset-btn { background:#f1f5f9; border:1px solid var(--border); padding:0.35rem 0.75rem; border-radius:999px; font-size:0.8rem; cursor:pointer; }
+  .preset-btn:hover { background:#e2e8f0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1rem; margin-top:1rem; }
+  .kpi { background:#f0fdfa; border:1px solid #ccfbf1; border-radius:10px; padding:1rem; }
+  .kpi.warn { background:#fffbeb; border-color:#fde68a; }
+  .kpi small { display:block; color:var(--muted); font-size:0.8rem; }
+  .kpi strong { font-size:1.35rem; color:var(--primary); }
+  .kpi.warn strong { color:#b45309; }
+  table { width:100%; border-collapse:collapse; margin-top:1rem; font-size:0.92rem; }
+  th, td { text-align:right; padding:0.65rem; border-bottom:1px solid var(--border); }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f8fafc; color:var(--muted); font-weight:600; }
+  footer { text-align:center; padding:1.5rem; color:var(--muted); font-size:0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <a href="https://dprinz42p.github.io/">&larr; Back to Nexus 35+ Resource Calculators</a>
+  <h1>Global Inflation &amp; Purchasing Power Calculator</h1>
+  <p style="margin:0.25rem 0 0;color:#cbd5e1;font-size:0.95rem;">Measure real inflation-adjusted wealth vs. nominal investment returns across global benchmarks.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="currency">Currency</label>
+        <select id="currency" onchange="calc()">
+          <option value="NGN" data-sym="&#8358;">NGN (&#8358;)</option>
+          <option value="USD" data-sym="$" selected>USD ($)</option>
+          <option value="GBP" data-sym="&pound;">GBP (&pound;)</option>
+          <option value="EUR" data-sym="&euro;">EUR (&euro;)</option>
+          <option value="AUD" data-sym="A$">AUD (A$)</option>
+        </select>
+      </div>
+      <div>
+        <label for="principal">Initial Capital / Savings</label>
+        <input type="number" id="principal" value="10000" min="0" step="100" oninput="calc()">
+      </div>
+      <div>
+        <label for="yieldRate">Expected Annual Return (%)</label>
+        <input type="number" id="yieldRate" value="8.0" step="0.1" oninput="calc()">
+      </div>
+      <div>
+        <label for="inflationRate">Annual Inflation Rate (%)</label>
+        <input type="number" id="inflationRate" value="4.7" step="0.1" oninput="calc()">
+      </div>
+      <div>
+        <label for="years">Time Horizon (Years)</label>
+        <input type="number" id="years" value="10" min="1" max="50" oninput="calc()">
+      </div>
+    </div>
+    <div class="presets">
+      <span style="font-size:0.8rem;color:#64748b;align-self:center;">Macro Presets:</span>
+      <button class="preset-btn" onclick="setPreset('USD',10000,8.0,4.7,10)">Global IMF Benchmark (4.7% Inf)</button>
+      <button class="preset-btn" onclick="setPreset('NGN',5000000,18.5,24.0,5)">Nigeria T-Bills vs Inflation</button>
+      <button class="preset-btn" onclick="setPreset('USD',25000,7.5,2.6,15)">US / OECD Long-Term (2.6% Inf)</button>
+      <button class="preset-btn" onclick="setPreset('GBP',15000,6.5,2.8,10)">UK ISA Growth (2.8% Inf)</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem;">Projected Wealth &amp; Purchasing Power Summary</h2>
+    <div class="kpis">
+      <div class="kpi"><small>Nominal Future Value</small><strong id="nomVal">$0</strong></div>
+      <div class="kpi"><small>Real Purchasing Power (Today's Value)</small><strong id="realVal">$0</strong></div>
+      <div class="kpi warn"><small>Purchasing Power Eroded by Inflation</small><strong id="lostVal">$0</strong></div>
+      <div class="kpi"><small>Real Annual Net Return (Fisher Rate)</small><strong id="realRate">0.00%</strong></div>
+    </div>
+    <table>
+      <thead><tr><th>Milestone</th><th>Nominal Balance</th><th>Real Purchasing Power</th><th>Inflation Erosion</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<footer>Built by <strong>Nexus Labs (Alugbara Prince)</strong> &bull; Runs 100% locally in your browser with zero tracking.</footer>
+<script>
+function fmt(n, sym) { return sym + n.toLocaleString(undefined, {maximumFractionDigits: 0}); }
+function setPreset(cur, p, y, inf, yrs) {
+  document.getElementById('currency').value = cur;
+  document.getElementById('principal').value = p;
+  document.getElementById('yieldRate').value = y;
+  document.getElementById('inflationRate').value = inf;
+  document.getElementById('years').value = yrs;
+  calc();
+}
+function calc() {
+  const sel = document.getElementById('currency');
+  const sym = sel.options[sel.selectedIndex].getAttribute('data-sym');
+  const P = parseFloat(document.getElementById('principal').value) || 0;
+  const r = (parseFloat(document.getElementById('yieldRate').value) || 0) / 100;
+  const i = (parseFloat(document.getElementById('inflationRate').value) || 0) / 100;
+  const T = Math.max(1, Math.min(50, parseInt(document.getElementById('years').value) || 10));
+  const nom = P * Math.pow(1 + r, T);
+  const real = nom / Math.pow(1 + i, T);
+  const lost = Math.max(0, nom - real);
+  const fisher = (((1 + r) / (1 + i)) - 1) * 100;
+  document.getElementById('nomVal').textContent = fmt(nom, sym);
+  document.getElementById('realVal').textContent = fmt(real, sym);
+  document.getElementById('lostVal').textContent = fmt(lost, sym);
+  document.getElementById('realRate').textContent = fisher.toFixed(2) + '%';
+  const milestones = Array.from(new Set([1, 3, 5, 10, 15, 20, T].filter(y => y <= T))).sort((a,b)=>a-b);
+  document.getElementById('rows').innerHTML = milestones.map(y => {
+    const nY = P * Math.pow(1 + r, y);
+    const rY = nY / Math.pow(1 + i, y);
+    return `<tr><td>Year ${y}</td><td>${fmt(nY, sym)}</td><td><strong>${fmt(rY, sym)}</strong></td><td>${fmt(nY - rY, sym)}</td></tr>`;
+  }).join('');
+}
+calc();
+</script>
+</body>
+</html>

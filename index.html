@@ -85,3 +85,4 @@ function convUnit(){const c=document.getElementById('u_cat').value,v=parseFloat(
 function calcBMI(){const w=parseFloat(document.getElementById('b_wt').value)||0,h=(parseFloat(document.getElementById('b_ht').value)||1)/100,age=parseFloat(document.getElementById('b_age').value)||25,act=parseFloat(document.getElementById('b_act').value)||1.2,bmi=w/(h*h),bmr=(10*w)+(6.25*(h*100))-(5*age)+5;document.getElementById('b_bmi').textContent=bmi.toFixed(1);document.getElementById('b_cal').textContent=Math.round(bmr*act).toLocaleString()+' kcal';}
 makeQR();genPW();loadUnits();calcBMI();
 </script></body></html>
+<div style="margin:1rem 0;padding:1rem;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;"><strong>New Macro Tool:</strong> <a href="macro-purchasing-power.html">Global Inflation, GDP &amp; Currency Purchasing Power Calculator &rarr;</a></div>
