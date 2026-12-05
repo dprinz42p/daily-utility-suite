@@ -3,22 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Inflation, GDP &amp; Currency Purchasing Power Calculator | Nexus Calculators</title>
-<meta name="description" content="Free multi-currency inflation and purchasing power calculator. Compare nominal investment growth against real inflation-adjusted wealth in NGN, USD, GBP, EUR, and AUD.">
+<title>Global &amp; Pan-African Inflation &amp; Purchasing Power Calculator | Nexus Calculators</title>
+<meta name="description" content="Free multi-currency inflation and purchasing power calculator for Nigeria, South Africa, Kenya, Ghana, Mauritius, and global markets (NGN, ZAR, KES, GHS, MUR, USD, GBP, EUR, AUD).">
 <style>
   :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --primary:#0f766e; --border:#e2e8f0; }
   * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
   body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
   header { background:#0f172a; color:#fff; padding:1.5rem 1rem; text-align:center; }
   header a { color:#5eead4; text-decoration:none; font-size:0.9rem; }
-  main { max-width:920px; margin:1.5rem auto; padding:0 1rem; }
+  main { max-width:940px; margin:1.5rem auto; padding:0 1rem; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; box-shadow:0 1px 3px rgba(0,0,0,.05); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
   label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem; color:var(--muted); }
   input, select { width:100%; padding:0.65rem; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
-  .presets { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem; }
-  .preset-btn { background:#f1f5f9; border:1px solid var(--border); padding:0.35rem 0.75rem; border-radius:999px; font-size:0.8rem; cursor:pointer; }
+  .presets { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.85rem; }
+  .preset-btn { background:#f1f5f9; border:1px solid var(--border); padding:0.38rem 0.78rem; border-radius:999px; font-size:0.8rem; cursor:pointer; font-weight:500; }
   .preset-btn:hover { background:#e2e8f0; }
+  .preset-btn.africa { background:#f0fdfa; border-color:#99f6e4; color:#0f766e; }
+  .preset-btn.africa:hover { background:#ccfbf1; }
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1rem; margin-top:1rem; }
   .kpi { background:#f0fdfa; border:1px solid #ccfbf1; border-radius:10px; padding:1rem; }
   .kpi.warn { background:#fffbeb; border-color:#fde68a; }
@@ -34,9 +36,9 @@
 </head>
 <body>
 <header>
-  <a href="https://dprinz42p.github.io/">&larr; Back to Nexus 35+ Resource Calculators</a>
-  <h1>Global Inflation &amp; Purchasing Power Calculator</h1>
-  <p style="margin:0.25rem 0 0;color:#cbd5e1;font-size:0.95rem;">Measure real inflation-adjusted wealth vs. nominal investment returns across global benchmarks.</p>
+  <a href="https://dprinz42p.github.io/">&larr; Back to Nexus 36+ Resource Calculators</a>
+  <h1>Global &amp; Pan-African Inflation &amp; Purchasing Power Calculator</h1>
+  <p style="margin:0.25rem 0 0;color:#cbd5e1;font-size:0.95rem;">Measure real inflation-adjusted wealth vs. nominal returns across Africa and global benchmarks.</p>
 </header>
 <main>
   <div class="card">
@@ -44,38 +46,52 @@
       <div>
         <label for="currency">Currency</label>
         <select id="currency" onchange="calc()">
-          <option value="NGN" data-sym="&#8358;">NGN (&#8358;)</option>
-          <option value="USD" data-sym="$" selected>USD ($)</option>
-          <option value="GBP" data-sym="&pound;">GBP (&pound;)</option>
-          <option value="EUR" data-sym="&euro;">EUR (&euro;)</option>
-          <option value="AUD" data-sym="A$">AUD (A$)</option>
+          <option value="NGN" data-sym="&#8358;">NGN (&#8358;) - Nigeria</option>
+          <option value="ZAR" data-sym="R">ZAR (R) - South Africa</option>
+          <option value="KES" data-sym="KSh ">KES (KSh) - Kenya</option>
+          <option value="GHS" data-sym="GH&#8373;">GHS (GH&#8373;) - Ghana</option>
+          <option value="MUR" data-sym="Rs ">MUR (Rs) - Mauritius</option>
+          <option value="USD" data-sym="$" selected>USD ($) - Global / US</option>
+          <option value="GBP" data-sym="&pound;">GBP (&pound;) - UK</option>
+          <option value="EUR" data-sym="&euro;">EUR (&euro;) - Eurozone</option>
+          <option value="AUD" data-sym="A$">AUD (A$) - Australia</option>
         </select>
       </div>
       <div>
         <label for="principal">Initial Capital / Savings</label>
-        <input type="number" id="principal" value="10000" min="0" step="100" oninput="calc()">
+        <input type="number" id="principal" value="5000000" min="0" step="100" oninput="calc()">
       </div>
       <div>
         <label for="yieldRate">Expected Annual Return (%)</label>
-        <input type="number" id="yieldRate" value="8.0" step="0.1" oninput="calc()">
+        <input type="number" id="yieldRate" value="18.5" step="0.1" oninput="calc()">
       </div>
       <div>
         <label for="inflationRate">Annual Inflation Rate (%)</label>
-        <input type="number" id="inflationRate" value="4.7" step="0.1" oninput="calc()">
+        <input type="number" id="inflationRate" value="22.0" step="0.1" oninput="calc()">
       </div>
       <div>
         <label for="years">Time Horizon (Years)</label>
-        <input type="number" id="years" value="10" min="1" max="50" oninput="calc()">
+        <input type="number" id="years" value="5" min="1" max="50" oninput="calc()">
       </div>
     </div>
+
     <div class="presets">
-      <span style="font-size:0.8rem;color:#64748b;align-self:center;">Macro Presets:</span>
+      <span style="font-size:0.8rem;color:#0f766e;font-weight:600;align-self:center;">Pan-African Presets:</span>
+      <button class="preset-btn africa" onclick="setPreset('NGN',5000000,18.5,22.0,5)">Nigeria (T-Bills vs 22% Inf)</button>
+      <button class="preset-btn africa" onclick="setPreset('ZAR',250000,8.8,4.4,10)">South Africa (Bonds vs 4.4% Inf)</button>
+      <button class="preset-btn africa" onclick="setPreset('KES',1000000,13.5,5.5,5)">Kenya (T-Bills vs 5.5% Inf)</button>
+      <button class="preset-btn africa" onclick="setPreset('GHS',100000,21.0,16.5,5)">Ghana (T-Bills vs 16.5% Inf)</button>
+      <button class="preset-btn africa" onclick="setPreset('MUR',500000,5.2,3.6,10)">Mauritius (#1 Africa Index)</button>
+    </div>
+
+    <div class="presets" style="margin-top:0.5rem;">
+      <span style="font-size:0.8rem;color:#64748b;font-weight:600;align-self:center;">Global Presets:</span>
       <button class="preset-btn" onclick="setPreset('USD',10000,8.0,4.7,10)">Global IMF Benchmark (4.7% Inf)</button>
-      <button class="preset-btn" onclick="setPreset('NGN',5000000,18.5,24.0,5)">Nigeria T-Bills vs Inflation</button>
       <button class="preset-btn" onclick="setPreset('USD',25000,7.5,2.6,15)">US / OECD Long-Term (2.6% Inf)</button>
       <button class="preset-btn" onclick="setPreset('GBP',15000,6.5,2.8,10)">UK ISA Growth (2.8% Inf)</button>
     </div>
   </div>
+
   <div class="card">
     <h2 style="margin-top:0;font-size:1.15rem;">Projected Wealth &amp; Purchasing Power Summary</h2>
     <div class="kpis">
@@ -123,6 +139,7 @@ function calc() {
     return `<tr><td>Year ${y}</td><td>${fmt(nY, sym)}</td><td><strong>${fmt(rY, sym)}</strong></td><td>${fmt(nY - rY, sym)}</td></tr>`;
   }).join('');
 }
+document.getElementById('currency').value = 'NGN';
 calc();
 </script>
 </body>
