@@ -84,5 +84,18 @@ function loadUnits(){const c=document.getElementById('u_cat').value,keys=Object.
 function convUnit(){const c=document.getElementById('u_cat').value,v=parseFloat(document.getElementById('u_val').value)||0,f=document.getElementById('u_from').value,t=document.getElementById('u_to').value,res=(v*units[c][f])/units[c][t];document.getElementById('u_res').textContent=res.toLocaleString(undefined,{maximumFractionDigits:6})+' '+t;}
 function calcBMI(){const w=parseFloat(document.getElementById('b_wt').value)||0,h=(parseFloat(document.getElementById('b_ht').value)||1)/100,age=parseFloat(document.getElementById('b_age').value)||25,act=parseFloat(document.getElementById('b_act').value)||1.2,bmi=w/(h*h),bmr=(10*w)+(6.25*(h*100))-(5*age)+5;document.getElementById('b_bmi').textContent=bmi.toFixed(1);document.getElementById('b_cal').textContent=Math.round(bmr*act).toLocaleString()+' kcal';}
 makeQR();genPW();loadUnits();calcBMI();
-</script></body></html>
+</script>
+<!-- NEXUS_MONETIZATION_HOOK -->
+<div style="max-width:760px;margin:28px auto;padding:20px;background:#0f172a;color:#f8fafc;border-radius:14px;border:1px solid #334155;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <div style="font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#2dd4bf;margin-bottom:6px">Nexus Labs &bull; Business &amp; Custom Tools</div>
+  <h3 style="margin:0 0 6px;font-size:18px;color:#fff">Want This Calculator Branded on Your Website?</h3>
+  <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.5">We customize this tool with your company logo, Naira pricing, and instant WhatsApp quote checkout (<strong>&#8358;25,000 one-time</strong>)&mdash;or compile your own custom formula in seconds.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <a href="https://github.io/contact.html?plan=whitelabel-25k" style="background:#fbbf24;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">License For Your Business (&#8358;25,000) &rarr;</a>
+    <a href="https://onrender.com" target="_blank" rel="noopener" style="background:#14b8a6;color:#0f172a;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:13px">Compile Custom Formula (&#8358;2,500) &rarr;</a>
+    <a href="https://github.io/" style="background:#334155;color:#f8fafc;font-weight:600;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:13px">All 15 Calculators</a>
+  </div>
+</div>
+
+</body></html>
 <div style="margin:1rem 0;padding:1rem;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;"><strong>New Macro Tool:</strong> <a href="macro-purchasing-power.html">Global Inflation, GDP &amp; Currency Purchasing Power Calculator &rarr;</a></div>
